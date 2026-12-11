@@ -7,9 +7,14 @@
 </head>
 <body>
     <h1>MARKITDOWN WEB</h1>
-    <form action="/upload-file" method="POST" enctype="multipart/form-data">
+    <form action="/upload-file" method="POST" enctype="multipart/form-data" id="upload-form">
         <input type="file" name="uploaded-file" >
         <button type="submit" value="Upload File">Upload File</button>
     </form>
+
+    <textarea id="markdown-content" rows="10" cols="50" placeholder="Markdown content here..."></textarea>
+    <button id="copy-button" type="button">Copy</button>
+    <p id="error-message" hidden></p>
+    <script src="script.js"></script>
 </body>
 </html>

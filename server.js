@@ -46,7 +46,7 @@ app.post('/upload-file', upload.single('uploaded-file'), function(req, res) {
             console.log(`child process exited with code ${code}`);
         }else {
             if(markdown.trim() === '') {
-                res.status(200)
+                res.status(400)
                 res.send("No text found. This may be a scanned image or photo")   
                 console.log("No text found. This may be a scanned image or photo")
             } else {
