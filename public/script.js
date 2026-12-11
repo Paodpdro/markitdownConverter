@@ -27,3 +27,17 @@ copyButton.addEventListener('click', async () => {
     await navigator.clipboard.writeText(markdownContent.value);
     alert('Markdown content copied to clipboard!');
 })
+
+const downloadButton = document.getElementById('download-button');
+downloadButton.addEventListener('click', () => {
+    const markdownContent = document.getElementById('markdown-content').value;
+    const blob = new Blob([markdownContent], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'output.md';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+});
