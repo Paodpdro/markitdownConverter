@@ -28,6 +28,7 @@ app.post('/upload-file', upload.single('uploaded-file'), function(req, res) {
     console.log('File uploaded successfully!')
 
     let markdown='';
+    let errorText='';
     md.stdout.on('data', (data) => {
         console.log(`stdout: ${data}`);
         markdown+=data
@@ -35,14 +36,13 @@ app.post('/upload-file', upload.single('uploaded-file'), function(req, res) {
 
     md.stderr.on('data', (data) => {
         console.error(`stderr: ${data}`);
-        res.status(500)
-        res.send(`Error processing file. ${data}`);
+        errorText+=data
     })
 
     md.on('close', (code) => {
         if(code !== 0) {
             res.status(500)
-            res.send(`Error processing file. Exit code: ${code}`);
+            res.send(`Error processing file. ${errorText}`);
             console.log(`child process exited with code ${code}`);
         }else {
             res.status(200)
