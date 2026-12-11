@@ -45,8 +45,14 @@ app.post('/upload-file', upload.single('uploaded-file'), function(req, res) {
             res.send(`Error processing file. ${errorText}`);
             console.log(`child process exited with code ${code}`);
         }else {
-            res.status(200)
-            res.send(markdown);
+            if(markdown.trim() === '') {
+                res.status(200)
+                res.send("No text found. This may be a scanned image or photo")   
+                console.log("No text found. This may be a scanned image or photo")
+            } else {
+                res.status(200)
+                res.send(markdown);
+            }
         }
     })
 })
